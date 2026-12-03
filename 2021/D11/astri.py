@@ -64,13 +64,13 @@ def day11(lines):
                 pixel = matrice[x][y]
                 data[x][y]=gradient[pixel[0]] if not(pixel[1]) else gradient[10]
         img = Image.fromarray(data, 'RGB') #convert into image
-        img.save("AdventOfCode2021\\D11\\export\\frame_"+str(i)+".png")
+        img.save("D11\\export\\frame_"+str(i)+".png")
         images.append(img)
-    images[0].save("AdventOfCode2021\\D11\\flashes_animation.gif",append_images=images,save_all=True,duration=100,loop=1)
+    images[0].save("D11\\flashes_animation.gif",append_images=images,save_all=True,duration=100,loop=1)
     print("day",str(i))
     print(flashes)
 
 if __name__ == "__main__":
-    f = open("AdventOfCode2021\\D11\\input.txt")
+    f = open("D11\\input.txt")
     matrice = [[[int(k),False] for k in line] for line in f.read().splitlines()]
     day11(matrice)

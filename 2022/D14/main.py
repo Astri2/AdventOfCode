@@ -1,4 +1,4 @@
-TESTING = False
+TESTING = True
 
 import numpy
 from PIL import Image
