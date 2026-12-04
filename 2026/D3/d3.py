@@ -1,9 +1,6 @@
-from time import time_ns
 
 def main():
-    start = time_ns()
-
-    with open('D3/input.txt', 'r') as f:
+    with open('input.txt', 'r') as f:
         map = f.read().splitlines()
 
     p2 = True
@@ -32,17 +29,12 @@ def main():
         return res
 
     def P2():
-        anchors: set[tuple[int, int]] = set()
         res = 0
-        for i, row in enumerate(map):
-            for j, cell in enumerate(row):
-                if cell == '#':
-                    anchors.add((i, j))
+        anchor_list = [(i, j) for i, row in enumerate(map) for j, cell in enumerate(row) if cell == '#']                   
+        anchors = set(anchor_list)
 
-        for anchor1 in anchors:
-            for anchor2 in anchors:
-                if anchor1 == anchor2:
-                    continue
+        for idx, anchor1 in enumerate(anchor_list):
+            for anchor2 in anchor_list[idx + 1:]:
                 i, j = anchor1
                 i2, j2 = anchor2
                 
@@ -62,9 +54,7 @@ def main():
         return int(res)
 
     res = P2() if p2 else P1()
-    duration = time_ns() - start
     print(res)
-    print(f"Took {duration/1e9}s")
 
 if __name__ == "__main__":
     main()
